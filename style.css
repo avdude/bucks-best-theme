@@ -1,0 +1,17 @@
+/*
+Theme Name: Bucks Best Theme
+Theme URI: https://github.com/avdude/bucks-best-theme
+Author: avdude
+Author URI: https://avdude.com
+Description: A clean, native-feeling block theme for schools, academies, churches and course sites, built on the avd-apl-ui design standard. Glass header, course and subject grids, counters, testimonials, pricing, FAQ and calls to action, all as editable patterns, with light, dark and automatic color modes.
+Version: 1.0.0
+Requires at least: 6.6
+Tested up to: 6.9
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: bucks-best-theme
+Tags: block-patterns, block-styles, full-site-editing, education, blog, one-column, wide-blocks, editor-style, custom-colors, custom-logo, custom-menu, featured-images, threaded-comments
+*/
+
+/* Styles live in theme.json and assets/css/. */
