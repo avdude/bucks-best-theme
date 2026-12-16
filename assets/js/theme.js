@@ -1,19 +1,25 @@
-/* Bucks Best Theme: marks the header once the page scrolls, for its shadow. */
 ( function () {
-	var root = document.body;
-	if ( ! root || ! root.classList.contains( 'bbt-sticky-header' ) ) {
-		return;
+	var header = document.getElementById( 'bbt-header' );
+	if ( ! header ) { return; }
+
+	function wire( btnId, cls, focusSel ) {
+		var btn = document.getElementById( btnId );
+		if ( ! btn ) { return; }
+		btn.addEventListener( 'click', function () {
+			var open = header.classList.toggle( cls );
+			btn.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+			if ( open && focusSel ) {
+				var f = header.querySelector( focusSel );
+				if ( f ) { f.focus(); }
+			}
+		} );
 	}
-	var ticking = false;
-	function update() {
-		root.classList.toggle( 'bbt-scrolled', window.scrollY > 8 );
-		ticking = false;
-	}
-	window.addEventListener( 'scroll', function () {
-		if ( ! ticking ) {
-			window.requestAnimationFrame( update );
-			ticking = true;
+	wire( 'bbt-menu-toggle', 'bbt-nav-open' );
+	wire( 'bbt-search-toggle', 'bbt-search-open', '#bbt-search-form input[type="search"]' );
+
+	document.addEventListener( 'keydown', function ( e ) {
+		if ( e.key === 'Escape' ) {
+			header.classList.remove( 'bbt-nav-open', 'bbt-search-open' );
 		}
-	}, { passive: true } );
-	update();
+	} );
 }() );
